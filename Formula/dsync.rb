@@ -1,8 +1,8 @@
 class Dsync < Formula
   desc "Database migration and synchronization tool"
   homepage "https://adiom.io"
-  url "https://github.com/adiom-data/dsync/archive/refs/tags/v0.31.0.tar.gz"
-  sha256 "48ecfef109820dc8770d2974a7637c27a37feada4010fc951b6c0e30ca973dd5"
+  url "https://github.com/adiom-data/dsync/archive/refs/tags/v0.32.0.tar.gz"
+  sha256 "bbe8bcc7bc172c7418f3c09114b64dcd434027b89388f603ffa1888bffd69185"
   license "AGPL-3.0-or-later"
 
   livecheck do
