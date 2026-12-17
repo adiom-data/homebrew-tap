@@ -3,7 +3,9 @@ name: Homebrew Bump Formula
 # The formula tracks releases of adiom-data/dsync, which live in another repo,
 # so a release event here never fires for them. Instead, check dsync's latest
 # GitHub release daily (and on demand) and open a bump PR when it is newer.
-# The PR then goes through brew test-bot; add the `pr-pull` label to publish bottles.
+# The PR then goes through brew test-bot; run the `brew pr-pull` workflow to publish bottles.
+# While that PR is open the bump is skipped: re-running it would fail trying to push
+# the same branch again.
 on:
   schedule:
     - cron: "0 15 * * *"
@@ -12,8 +14,27 @@ on:
 jobs:
   homebrew:
     runs-on: macos-latest
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
+      - name: Check for an open bump PR
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(gh release view --repo adiom-data/dsync --json tagName --jq .tagName)
+          # Branch name used by `brew bump-formula-pr`
+          branch="bump-dsync-${tag#v}"
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --head "$branch" --json url --jq '.[0].url // empty')
+          if [ -n "$pr" ]; then
+            echo "::notice::Skipping: $pr is already open for dsync $tag. Run the brew pr-pull workflow to publish it."
+          fi
+          echo "open_pr=$pr" >> "$GITHUB_OUTPUT"
+
       - uses: dawidd6/action-homebrew-bump-formula@v11
+        if: steps.check.outputs.open_pr == ''
         with:
           token: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
           tap: adiom-data/homebrew-tap
