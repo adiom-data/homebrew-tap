@@ -11,10 +11,10 @@ class Dsync < Formula
   end
 
   bottle do
-    root_url "https://github.com/adiom-data/homebrew-tap/releases/download/dsync-0.31.0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e8950e8ed839e87addb9c19f9229c55ae2f99762cc6a529e772a314b7fdd6b2b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "79a90154a3fcfaf7e9f7214590dee318139220dbaed7b365a04befa652cfac4c"
-    sha256 cellar: :any,                 x86_64_linux:  "6d4c521421a05272618f88dec7e4b28b35d19da113252cbde855eee6f315fbec"
+    root_url "https://github.com/adiom-data/homebrew-tap/releases/download/dsync-0.32.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4ad5537c2f978f29e5464cbbbce1c979948ca305b7bb56469d3ac3c255e37445"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ea8b2a0484c36bc90b86658f41027ba034e58a4bd5be775382572b0eef5de6c9"
+    sha256 cellar: :any,                 x86_64_linux:  "4b4ee26dc207e4acb985a8b18883e5fab57ca1a115d66cd84e60d865559b9e41"
   end
 
   depends_on "go" => :build
